@@ -471,7 +471,7 @@ async fn main {
     @stdio.stderr.write(
       "shellrisk: no API key; set TYPESAFEAI_API_KEY or pass --api-key\n",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let opts : Opts = {
@@ -486,7 +486,7 @@ async fn main {
     @stdio.stderr.write(
       "shellrisk: unknown section '\{opts.section}'; expected all or one of \{all_sections.join(", ")}\n",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   run(opts) catch {
@@ -494,15 +494,15 @@ async fn main {
       @stdio.stderr.write(
         "shellrisk: HTTP \{code} \{reason}: \{@report.clip(body, 300)}\n",
       )
-      @sys.exit(1)
+      @env.exit(1)
     }
     @lib.ApiError::InvalidResponse(msg) | @lib.ApiError::InvalidRequest(msg) => {
       @stdio.stderr.write("shellrisk: \{msg}\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
     _ => {
       @stdio.stderr.write("shellrisk: unexpected error\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
   }
 }

@@ -271,14 +271,14 @@ async fn main {
   let matches = @argparse.parse(cmd) catch {
     msg => {
       @stdio.stderr.write("jevlang: \{msg}\n")
-      @sys.exit(2)
+      @env.exit(2)
       return
     }
   }
   let file = opt_value(matches, "file").unwrap_or("")
   if file.is_empty() {
     @stdio.stderr.write("jevlang: no program given\n")
-    @sys.exit(2)
+    @env.exit(2)
     return
   }
   let replay = opt_value(matches, "replay").unwrap_or("")
@@ -294,7 +294,7 @@ async fn main {
     @stdio.stderr.write(
       "jevlang: no API key. Set TYPESAFEAI_API_KEY, or run with --replay <transcript>.\n",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let opts = {
@@ -314,25 +314,25 @@ async fn main {
   run(opts) catch {
     @lang.Syntax(line, col, msg) => {
       @stdio.stderr.write("\{opts.file}:\{line}:\{col}: \{msg}\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
     @lang.Runtime(msg) => {
       @stdio.stderr.write("jevlang: \{msg}\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
     @lib.ApiError::Http(code, reason, body) => {
       @stdio.stderr.write(
         "jevlang: HTTP \{code} \{reason}: \{@report.clip(body, 300)}\n",
       )
-      @sys.exit(1)
+      @env.exit(1)
     }
     @lib.ApiError::InvalidResponse(msg) | @lib.ApiError::InvalidRequest(msg) => {
       @stdio.stderr.write("jevlang: \{msg}\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
     _ => {
       @stdio.stderr.write("jevlang: unexpected error\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
   }
 }

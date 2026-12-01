@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moon update
+      - run: moon check --target native --deny-warn
+      - run: moon build --target native --release
+      - run: moon test --target native
+      - name: Render the checked-in move log
+        run: |
+          moon run --target native --release cmd/gomoku_gif -- --log game15.jsonl --out "$RUNNER_TEMP/gomoku.gif" --scale 6
+          python3 -c 'from pathlib import Path; import sys; raw = Path(sys.argv[1]).read_bytes(); assert raw[:6] in (b"GIF87a", b"GIF89a") and len(raw) > 100' "$RUNNER_TEMP/gomoku.gif"

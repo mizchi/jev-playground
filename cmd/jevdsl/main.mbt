@@ -166,7 +166,7 @@ async fn main {
   let matches = @argparse.parse(cmd) catch {
     msg => {
       @stdio.stderr.write("jevdsl: \{msg}\n")
-      @sys.exit(2)
+      @env.exit(2)
       return
     }
   }
@@ -180,7 +180,7 @@ async fn main {
   }
   if api_key.is_empty() {
     @stdio.stderr.write("jevdsl: no API key. Set TYPESAFEAI_API_KEY.\n")
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let opts = {
@@ -196,15 +196,15 @@ async fn main {
       @stdio.stderr.write(
         "jevdsl: HTTP \{code} \{reason}: \{@report.clip(body, 300)}\n",
       )
-      @sys.exit(1)
+      @env.exit(1)
     }
     @lib.ApiError::InvalidResponse(msg) | @lib.ApiError::InvalidRequest(msg) => {
       @stdio.stderr.write("jevdsl: \{msg}\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
     _ => {
       @stdio.stderr.write("jevdsl: unexpected error\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
   }
 }

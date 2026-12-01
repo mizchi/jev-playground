@@ -6,6 +6,7 @@
 /// ones do.
 
 ///|
+#derive(Debug)
 pub(all) enum Tok {
   TNum(Double)
   TStr(Array[StrPart])
@@ -13,14 +14,15 @@ pub(all) enum Tok {
   TKeyword(String)
   TPunct(String)
   TEof
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) struct Token {
   tok : Tok
   line : Int
   col : Int
-} derive(Debug)
+}
 
 ///|
 /// Words the parser matches structurally rather than as identifiers. Note
