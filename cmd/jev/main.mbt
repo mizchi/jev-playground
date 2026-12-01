@@ -72,7 +72,7 @@ async fn main {
     @stdio.stderr.write(
       "jev: no API key; set TYPESAFEAI_API_KEY or pass --api-key\n",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let config : Config = {
@@ -91,21 +91,21 @@ async fn main {
     @stdio.stderr.write(
       "jev: --state and --state-file are mutually exclusive\n",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   run(config) catch {
     @lib.ApiError::Http(code, reason, body) => {
       @stdio.stderr.write("jev: HTTP \{code} \{reason}: \{clamp(body)}\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
     @lib.ApiError::InvalidResponse(msg) => {
       @stdio.stderr.write("jev: \{msg}\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
     _ => {
       @stdio.stderr.write("jev: unexpected error\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
   }
 }

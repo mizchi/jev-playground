@@ -1,13 +1,11 @@
 import {
   "mizchi/jev-playground/gomoku" @game,
   "mizchi/jev-playground/lib",
-  "moonbitlang/async",
   "moonbitlang/async/fs",
   "moonbitlang/async/stdio",
   "moonbitlang/core/argparse",
   "moonbitlang/core/env",
   "moonbitlang/core/string",
-  "moonbitlang/x/sys",
 }
 
 supported_targets = "+native"

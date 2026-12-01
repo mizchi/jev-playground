@@ -1,5 +1,6 @@
 ///|
 /// Errors surfaced by the TypeSafe AI client.
+#derive(Debug)
 pub(all) suberror ApiError {
   /// Non-2xx HTTP response: (status code, reason phrase, response body).
   Http(Int, String, String)
@@ -7,7 +8,7 @@ pub(all) suberror ApiError {
   InvalidResponse(String)
   /// The request breaks a documented server limit; caught before sending.
   InvalidRequest(String)
-} derive(Debug)
+}
 
 ///|
 /// Largest number of choices a single `Choice` question may carry. Past this

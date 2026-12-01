@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/jev-playground/cmd/jevdsl"
+
+// Values
+
+// Errors
+
+// Types and methods
+type Opts
+
+// Type aliases
+
+// Traits

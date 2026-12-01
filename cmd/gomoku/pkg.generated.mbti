@@ -1,0 +1,15 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/jev-playground/cmd/gomoku"
+
+// Values
+
+// Errors
+
+// Types and methods
+type MoveInfo
+
+type Options
+
+// Type aliases
+
+// Traits

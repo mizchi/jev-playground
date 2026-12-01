@@ -89,7 +89,7 @@ async fn main {
     @stdio.stderr.write(
       "gomoku: no API key; set TYPESAFEAI_API_KEY or pass --api-key\n",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let opts : Options = {
@@ -113,15 +113,15 @@ async fn main {
     play_game(opts, client, g) catch {
       @lib.ApiError::Http(code, reason, body) => {
         @stdio.stderr.write("gomoku: HTTP \{code} \{reason}: \{clamp(body)}\n")
-        @sys.exit(1)
+        @env.exit(1)
       }
       @lib.ApiError::InvalidResponse(msg) => {
         @stdio.stderr.write("gomoku: \{msg}\n")
-        @sys.exit(1)
+        @env.exit(1)
       }
       _ => {
         @stdio.stderr.write("gomoku: unexpected error\n")
-        @sys.exit(1)
+        @env.exit(1)
       }
     }
   }

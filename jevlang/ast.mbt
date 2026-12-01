@@ -8,46 +8,51 @@
 /// `jevlang-js/src/parse.mjs`.
 
 ///|
+#derive(Debug)
 pub(all) suberror LangError {
   /// line, column, message
   Syntax(Int, Int, String)
   Runtime(String)
-} derive(Debug)
+}
 
 ///|
 /// A piece of a string literal. `Interp` holds a bare identifier: the grammar
 /// admits `"${name}"` and nothing more complex, because whether a question's
 /// text is known before the program runs is what decides if it can be hoisted
 /// into the batched request.
+#derive(Debug)
 pub(all) enum StrPart {
   Lit(String)
   Interp(String)
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) struct StrLit {
   parts : Array[StrPart]
-} derive(Debug)
+}
 
 ///|
 /// The `state` block: plain data, no judgments and no variables.
+#derive(Debug)
 pub(all) enum Literal {
   LStr(String)
   LNum(Double)
   LBool(Bool)
   LArr(Array[Literal])
   LObj(Array[(String, Literal)])
-} derive(Debug)
+}
 
 ///|
 /// A judgment site. `id` is assigned in source order at parse time so a
 /// recorded transcript lines up across runs and across implementations.
+#derive(Debug)
 pub(all) struct JudgeNode {
   kind : String // "noul" | "choice" | "score"
   id : String
   question : StrLit
   options : Array[StrLit]
-} derive(Debug)
+}
 
 ///|
 /// `match` over a string. An `else` arm implies a gate judgment: `choice`
@@ -55,14 +60,16 @@ pub(all) struct JudgeNode {
 /// asked separately. docs/17 measured that a separate noul beats mixing a
 /// "(none of these)" option into the choice, which is why `gate_id` exists
 /// rather than an extra entry in `options`.
+#derive(Debug)
 pub(all) struct MatchNode {
   subject : Expr
   arms : Array[(StrLit, Expr)]
   fallback : Expr?
   gate_id : String?
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) enum Expr {
   ENum(Double)
   EBool(Bool)
@@ -87,16 +94,18 @@ pub(all) enum Expr {
   EEffect(String, Array[Expr])
   EJudge(JudgeNode)
   EMatch(MatchNode)
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) enum Stmt {
   SLet(String, Expr)
   SDo(Expr)
   SIf(Expr, Array[Stmt], Array[Stmt]?)
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) struct Program {
   state : Literal
   /// A noul used as a condition becomes true at or above this.
@@ -107,17 +116,18 @@ pub(all) struct Program {
   flag_threshold : Double
   body : Array[Stmt]
   judgment_count : Int
-} derive(Debug)
+}
 
 ///|
 /// A runtime value. Judgments carry the confidence the API returned, when it
 /// returned one; noul answers do not have one.
+#derive(Debug)
 pub(all) enum Value {
   VProb(Double)
   VNum(Double, Double?)
   VStr(String, Double?)
   VBool(Bool)
-} derive(Debug)
+}
 
 ///|
 /// The state block as JSON, which is what goes on the wire.

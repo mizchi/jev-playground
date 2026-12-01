@@ -64,7 +64,7 @@ async fn main {
     @stdio.stderr.write(
       "patterns: no API key; set TYPESAFEAI_API_KEY or pass --api-key\n",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let opts : Opts = {
@@ -79,21 +79,21 @@ async fn main {
     @stdio.stderr.write(
       "patterns: unknown pattern '\{opts.pattern}'; expected all or one of \{all_patterns.join(", ")}\n",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   run(opts) catch {
     @lib.ApiError::Http(code, reason, body) => {
       @stdio.stderr.write("patterns: HTTP \{code} \{reason}: \{@report.clip(body, 300)}\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
     @lib.ApiError::InvalidResponse(msg) | @lib.ApiError::InvalidRequest(msg) => {
       @stdio.stderr.write("patterns: \{msg}\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
     _ => {
       @stdio.stderr.write("patterns: unexpected error\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
   }
 }

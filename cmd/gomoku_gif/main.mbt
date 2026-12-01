@@ -73,13 +73,13 @@ async fn main {
   }
   if opts.log.is_empty() {
     @stdio.stderr.write("gomoku-gif: --log is required\n")
-    @sys.exit(2)
+    @env.exit(2)
     return
   }
   build_gif(opts) catch {
     e => {
       @stdio.stderr.write("gomoku-gif: error: \{e}\n")
-      @sys.exit(1)
+      @env.exit(1)
     }
   }
 }

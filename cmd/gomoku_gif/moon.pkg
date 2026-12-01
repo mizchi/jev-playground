@@ -1,12 +1,11 @@
 import {
   "mizchi/jev-playground/gomoku",
-  "moonbitlang/async",
   "moonbitlang/async/fs",
   "moonbitlang/async/stdio",
   "moonbitlang/core/argparse",
   "moonbitlang/core/json",
   "moonbitlang/core/string",
-  "moonbitlang/x/sys",
+  "moonbitlang/core/env",
   "WGYo90/moonbit-gif" @gif,
 }
 
