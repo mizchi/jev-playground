@@ -1,6 +1,6 @@
 name = "mizchi/jev-playground"
 
-version = "0.1.0"
+version = "0.1.2"
 
 preferred_target = "native"
 
